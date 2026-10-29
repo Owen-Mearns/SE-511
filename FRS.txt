@@ -1,0 +1,15 @@
+Functional requirements
+ID       Requirement
+FR-01    The system shall allow a user to create an assignment with a title, subject, due date, priority, and completion status.
+FR-02    The system shall allow a user to view all saved assignments in a central dashboard.
+FR-03    The system shall allow a user to edit an existing assignment’s information.
+FR-04    The system shall allow a user to delete an assignment after confirming the deletion.
+FR-05    The system shall allow a user to set an assignment’s status to Incomplete, Partially Complete, or Complete.
+FR-06    The system shall allow a user to create a study session for a specific subject or exam, including a date, planned duration, and optional notes.
+FR-07    The system shall allow a user to view, edit, and delete study sessions.
+FR-08    The system shall allow a user to filter assignments by subject, due date, priority, and completion status.
+FR-09    The system shall visually distinguish overdue assignments from assignments that are not overdue.
+FR-10    The system shall visually distinguish high-priority assignments from lower-priority assignments.
+FR-11    The system shall display an error message when a user enters invalid information or omits required information.
+FR-12    The system shall save assignments and study sessions to a SQLite database and load them when the application reopens.
+FR-13    The system shall allow a user to record progress on a long-term project.

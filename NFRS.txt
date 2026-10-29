@@ -1,0 +1,8 @@
+Non-functional requirements
+ID        Requirement
+NFR-01    The application shall run as a standalone desktop program on a computer with Python installed.
+NFR-02    The application shall provide its graphical user interface using Tkinter.
+NFR-03    The application shall store data locally using SQLite and shall not require an internet connection for core features.
+NFR-04    The interface shall use consistent labels and controls so users can identify how to add, edit, delete, and filter items.
+NFR-05    The application shall prevent invalid or incomplete entries from being saved.
+NFR-06    The application shall provide a clear confirmation or error message after important actions, such as saving or deleting.
