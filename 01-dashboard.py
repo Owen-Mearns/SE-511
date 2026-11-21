@@ -60,13 +60,13 @@ def refresh_dashboard():
                 + " — " + item["status"]
             )  
 
-        if overdue_assignment(item):
-            assignment_text = assignment_text + " — OVERDUE"
-
         row_frame = Frame(assignments_content_frame)
         row_frame.pack(anchor="w")
 
         info_text = assignment_text.rsplit(" — ", 1)[0] + " — "
+        if overdue_assignment(item):
+            info_text += "OVERDUE — "
+            
         info_label = Label(row_frame, text=info_text)
         info_label.pack(side="left")
 
