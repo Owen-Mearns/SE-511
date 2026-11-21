@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter.ttk import Combobox
+from tkinter import messagebox
 from datetime import datetime, date
 
 # Variables
@@ -15,6 +16,15 @@ def assignment_date(item):
         return datetime.strptime(item["due_date"], "%m-%d-%Y")
     except ValueError:
         return datetime.max
+
+def status_color(status):
+    if status == "Incomplete":
+        return "red"
+    elif status == "In Progress":
+        return "gold"
+    elif status == "Complete":
+        return "green"
+    return "black"
 
 def session_date(item):
     try:
@@ -53,22 +63,28 @@ def refresh_dashboard():
         if overdue_assignment(item):
             assignment_text = assignment_text + " — OVERDUE"
 
-        label1 = Label(assignments_content_frame, text=assignment_text)
-        label1.pack()
+        row_frame = Frame(assignments_content_frame)
+        row_frame.pack(anchor="w")
 
-        button1 = Button(
-            assignments_content_frame,
-            text="Edit",
-            command=lambda selected_item=item: edit_assignment(selected_item)
+        info_text = assignment_text.rsplit(" — ", 1)[0] + " — "
+        info_label = Label(row_frame, text=info_text)
+        info_label.pack(side="left")
+
+        status_label = Label(
+            row_frame,
+            text=item["status"],
+            fg=status_color(item["status"])
         )
-        button1.pack()
+        status_label.pack(side="left")
 
-        button2 = Button(
-            assignments_content_frame,
-            text="Delete",
-            command=lambda selected_item=item: delete_assignment(selected_item)
-         )
-        button2.pack()
+        button_frame = Frame(assignments_content_frame)
+        button_frame.pack()
+
+        edit_button = Button(button_frame, text="Edit", command=lambda selected_item=item: edit_assignment(selected_item))
+        edit_button.pack(side="left", padx=5)
+
+        delete_button = Button(button_frame, text="Delete", command=lambda selected_item=item: delete_assignment(selected_item))
+        delete_button.pack(side="left", padx=5)
 
     for item in sessions:
         if not item["date"] and item["completed_time"] == 0:
@@ -87,22 +103,28 @@ def refresh_dashboard():
             )
 
 
-        label1 = Label(sessions_content_frame, text=session_text)
-        label1.pack()
+        row_frame = Frame(sessions_content_frame)
+        row_frame.pack(anchor="w")
 
-        button1 = Button(
-            sessions_content_frame,
-            text="Edit",
-            command=lambda selected_item=item: edit_session(selected_item)
-        )
-        button1.pack()
+        info_text = session_text.rsplit(" — ", 1)[0] + " — "
+        info_label = Label(row_frame, text=info_text)
+        info_label.pack(side="left")
 
-        button2 = Button(
-            sessions_content_frame,
-            text="Delete",
-            command=lambda selected_item=item: delete_session(selected_item)
+        status_label = Label(
+            row_frame,
+            text=item["status"],
+            fg=status_color(item["status"])
         )
-        button2.pack()
+        status_label.pack(side="left")
+
+        button_frame = Frame(sessions_content_frame)
+        button_frame.pack()
+
+        edit_button = Button(button_frame, text="Edit", command=lambda selected_item=item: edit_session(selected_item))
+        edit_button.pack(side="left", padx=5)
+
+        delete_button = Button(button_frame, text="Delete", command=lambda selected_item=item: delete_session(selected_item))
+        delete_button.pack(side="left", padx=5)
 
 def edit_assignment(item):
     edit_window = Toplevel()
@@ -248,6 +270,15 @@ def edit_session(item):
     entry5.set(item["status"])
 
     def save_session():
+        try:
+            planned_time = int(entry3.get() or 0)
+            completed_time = int(entry4.get() or 0)
+        except ValueError:
+            messagebox.showerror(
+            "Invalid Time",
+            "Planned Time and Completed Time must be whole numbers."
+            )
+            return
         item["title"] = entry1.get()
         item["date"] = entry2.get()
         item["planned_time"] = int(entry3.get() or 0)
@@ -300,6 +331,15 @@ def add_session():
     entry5.set("Incomplete")
 
     def save_session():
+        try:
+            planned_time = int(entry3.get() or 0)
+            completed_time = int(entry4.get() or 0)
+        except ValueError:
+            messagebox.showerror(
+            "Invalid Time",
+            "Planned Time and Completed Time must be whole numbers."
+            )
+            return
         sessions.append({
             "title": entry1.get(),
             "date": entry2.get(),
@@ -332,8 +372,22 @@ assignments_frame = Frame(window)
 sessions_frame = Frame(window)
 assignments_button_frame = Frame(assignments_frame)
 sessions_button_frame = Frame(sessions_frame)
-assignments_content_frame = Frame(assignments_frame)
-sessions_content_frame = Frame(sessions_frame)
+assignments_content_frame = LabelFrame(
+    assignments_frame,
+    text="Assignments",
+    padx=10,
+    pady=10,
+    bd=5,
+    relief="solid"
+)
+sessions_content_frame = LabelFrame(
+    sessions_frame,
+    text="Study Sessions",
+    padx=10,
+    pady=10,
+    bd=5,
+    relief="solid"
+)
 
 # Frame Labels
 assignments_label = Label(assignments_frame, text="Assignments", font=("", 16))
