@@ -3,11 +3,20 @@ from tkinter.ttk import Combobox
 from tkinter import messagebox
 from datetime import datetime, date
 
+from database import (
+    database_save_assignment,
+    database_load_assignments,
+    database_delete_assignment,
+    database_save_session,
+    database_load_sessions,
+    database_delete_session
+)
+
 # Variables
 status = ["Incomplete", "In Progress", "Complete"]
 priority = ["Low", "Medium", "High"]
-assignments = []
-sessions = []
+assignments = database_load_assignments()
+sessions = database_load_sessions()
 
 
 # Functions
@@ -161,6 +170,17 @@ def edit_assignment(item):
     entry5.set(item["status"])
 
     def save_assignment():
+
+        assignment = {
+        "title": entry1.get(),
+        "subject": entry2.get(),
+        "due_date": entry3.get(),
+        "priority": entry4.get(),
+        "status": entry5.get()
+        }
+
+        database_save_assignment(assignment)
+        assignments.append(assignment)
         item["title"] = entry1.get()
         item["subject"] = entry2.get()
         item["due_date"] = entry3.get()
@@ -215,13 +235,16 @@ def add_assignment():
     entry5.set("Incomplete")
 
     def save_assignment():
-        assignments.append({
+        assignment = {
             "title": entry1.get(),
             "subject": entry2.get(),
             "due_date": entry3.get(),
             "priority": entry4.get(),
             "status": entry5.get()
-        })
+            }
+
+        database_save_assignment(assignment)
+        assignments.append(assignment)
 
         refresh_dashboard()
         add_window.destroy()
@@ -285,6 +308,15 @@ def edit_session(item):
         item["completed_time"] = int(entry4.get() or 0)
         item["status"] = entry5.get()
 
+        try:
+            database_save_session(session)
+
+        except ValueError:
+            messagebox.showerror(
+            "Invalid Date",
+            "Please enter the date in MM-DD-YYYY format."
+        )
+
         refresh_dashboard()
         edit_window.destroy()
 
@@ -340,14 +372,25 @@ def add_session():
             "Planned Time and Completed Time must be whole numbers."
             )
             return
-        sessions.append({
+        
+        session = {
             "title": entry1.get(),
             "date": entry2.get(),
             "planned_time": int(entry3.get()or 0),
             "completed_time": int(entry4.get()or 0),
             "status": entry5.get()
-        })
+        }
 
+        try:
+            database_save_session(session)
+        except ValueError:
+            messagebox.showerror(
+            "Invalid Date",
+            "Please enter the date in MM-DD-YYYY format."
+        )
+            return
+    
+        sessions.append(session)
         refresh_dashboard()
         add_window.destroy()
 
