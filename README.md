@@ -1,1 +1,1 @@
-#database-02 is no long in use, database is the other file
+#02-databasepy is no long in use, databasepy is the other file
